@@ -12,7 +12,7 @@ This dashboard covers TikTok and Instagram:
 | Backend | FastAPI + async SQLAlchemy (Python 3.14 in Docker; 3.13+ works locally) | Render (Docker) |
 | Database | PostgreSQL (SQLite fallback for local dev) | Render Postgres |
 | Discovery | Apify (`clockworks/tiktok-scraper`, `apify/instagram-hashtag-scraper`), Playwright fallback stub | Apify free $5/mo |
-| AI | Gemini `gemini-2.5-flash` (vision audit), Groq `llama-3.3-70b-versatile` (copy) + Whisper (transcripts) | free tiers |
+| AI | Gemini `gemini-3.5-flash` (vision audit), Groq `openai/gpt-oss-120b` (copy) + Whisper (transcripts) | free tiers |
 | Media | FFmpeg, Pillow, Edge-TTS, yt-dlp | — |
 
 ```

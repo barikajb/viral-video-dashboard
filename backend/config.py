@@ -27,9 +27,9 @@ class Settings(BaseSettings):
 
     # AI
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash"
     groq_api_key: str = ""
-    groq_text_model: str = "llama-3.3-70b-versatile"
+    groq_text_model: str = "openai/gpt-oss-120b"
     groq_whisper_model: str = "whisper-large-v3-turbo"
     tts_voice: str = "en-US-AndrewNeural"
 

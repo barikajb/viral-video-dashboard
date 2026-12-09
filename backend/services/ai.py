@@ -82,8 +82,9 @@ async def structured(
 ) -> T:
     """Call the preferred provider, falling back to the other one. Multimodal input requires Gemini."""
     order = ["gemini", "groq"] if prefer == "gemini" else ["groq", "gemini"]
-    last_err: Exception | None = None
+    errors: dict[str, str] = {}
     for provider in order:
+        model = settings.gemini_model if provider == "gemini" else settings.groq_text_model
         for attempt in range(retries):
             try:
                 if provider == "gemini":
@@ -91,16 +92,18 @@ async def structured(
                 # Groq is text-only: describe that frames were unavailable
                 return await groq_json(prompt, schema)
             except AIUnavailable as e:
-                last_err = e
+                errors[provider] = str(e)
                 break
             except ValidationError as e:
-                last_err = e
+                errors[provider] = f"{model} returned invalid JSON"
                 log.warning("%s returned invalid JSON (attempt %s): %s", provider, attempt + 1, e)
             except Exception as e:  # rate limits, transient network errors
-                last_err = e
+                errors[provider] = f"{model}: {str(e)[:300]}"
                 log.warning("%s call failed (attempt %s): %s", provider, attempt + 1, e)
+                if "404" in str(e) or "NOT_FOUND" in str(e) or "model_not_found" in str(e):
+                    break  # retired/unknown model: retrying won't help
                 await asyncio.sleep(2 ** attempt * 3)
-    raise RuntimeError(f"All AI providers failed: {last_err}")
+    raise RuntimeError("All AI providers failed:\n" + "\n".join(f"- {p}: {m}" for p, m in errors.items()))
 
 
 async def transcribe(audio_path: Path) -> str:

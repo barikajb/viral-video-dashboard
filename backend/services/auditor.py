@@ -65,6 +65,7 @@ def _ytdlp(url: str, out_dir: Path) -> Path | None:
         "format": "mp4/bestvideo*+bestaudio/best",
         "quiet": True,
         "no_warnings": True,
+        "noprogress": True,
         "noplaylist": True,
         "max_filesize": MAX_DOWNLOAD_BYTES,
     }
