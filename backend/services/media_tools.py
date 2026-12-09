@@ -101,6 +101,17 @@ def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     return ImageFont.load_default(size=size)
 
 
+def _strip_emoji(text: str) -> str:
+    """Overlay fonts have no emoji glyphs (they render as boxes), so drop emoji / pictographs / variation selectors."""
+    out = []
+    for ch in text:
+        cp = ord(ch)
+        if cp > 0xFFFF or 0x2600 <= cp <= 0x27BF or 0x2B00 <= cp <= 0x2BFF or cp in (0xFE0F, 0x200D, 0x20E3):
+            continue
+        out.append(ch)
+    return " ".join("".join(out).split())
+
+
 def _wrap(draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -> list[str]:
     words, lines, line = text.split(), [], ""
     for w in words:
@@ -126,6 +137,7 @@ def draw_text_block(
     max_width_ratio: float = 0.84,
 ) -> None:
     """Centered, wrapped, stroked text with an optional rounded translucent backing box (RGBA canvas)."""
+    text = _strip_emoji(text)
     if not text.strip():
         return
     W, H = canvas.size

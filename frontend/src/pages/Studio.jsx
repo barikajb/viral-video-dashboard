@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CalendarClock, Film, ImagePlus, Images, Loader2, Music2, Save, Sparkles, Upload, X, Zap } from 'lucide-react'
 import { api, toLocalInput } from '../api'
@@ -8,8 +8,13 @@ import { Button, Card, CopyButton, Empty, ErrorBanner, HashtagPills, Segmented, 
 const STAGES = ['Uploading media…', 'Writing hooks & captions…', 'Rendering with FFmpeg…', 'Almost there…']
 
 function FilePreview({ file, onRemove }) {
-  const url = useMemo(() => URL.createObjectURL(file), [file])
-  useEffect(() => () => URL.revokeObjectURL(url), [url])
+  const [url, setUrl] = useState('')
+  useEffect(() => {
+    const u = URL.createObjectURL(file)
+    setUrl(u)
+    return () => URL.revokeObjectURL(u)
+  }, [file])
+  if (!url) return <div className="aspect-square rounded-lg bg-zinc-800" />
   const isVideo = file.type.startsWith('video')
   return (
     <div className="group relative aspect-square overflow-hidden rounded-lg bg-zinc-800">
