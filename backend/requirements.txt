@@ -1,0 +1,17 @@
+fastapi>=0.118
+uvicorn[standard]>=0.37
+python-multipart>=0.0.20
+pydantic>=2.12
+pydantic-settings>=2.11
+sqlalchemy[asyncio]>=2.0.44
+asyncpg>=0.31        # PostgreSQL (production)
+aiosqlite>=0.21      # SQLite fallback for local dev
+httpx>=0.28
+apify-client>=3.6
+playwright>=1.55
+yt-dlp>=2025.10.22
+google-genai>=1.45
+groq>=0.33
+edge-tts>=7.2
+pillow>=12.0
+boto3>=1.40          # optional: Cloudflare R2 storage
